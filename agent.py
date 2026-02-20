@@ -1101,8 +1101,19 @@ class VoltElectricAgent(AgentBase):
                 "type": "object",
                 "properties": {
                     "customer_id": {"type": "integer", "description": "Customer ID (0 if unidentified)"},
-                    "intent": {"type": "string", "description": "Primary intent"},
-                    "outcome": {"type": "string", "description": "Outcome (resolved, transferred, incomplete)"},
+                    "intent": {
+                        "type": "string",
+                        "description": "Primary intent",
+                        "enum": ["pay_bill", "report_outage", "check_outage",
+                                 "start_service", "stop_service", "move_service",
+                                 "check_balance", "check_usage", "check_service_status",
+                                 "general_inquiry"],
+                    },
+                    "outcome": {
+                        "type": "string",
+                        "description": "Outcome of the call",
+                        "enum": ["resolved", "transferred", "incomplete"],
+                    },
                     "summary": {"type": "string", "description": "Brief summary"},
                 },
                 "required": ["customer_id", "intent", "outcome", "summary"],

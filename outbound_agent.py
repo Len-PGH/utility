@@ -344,7 +344,11 @@ class VoltOutboundAgent(AgentBase):
                 "type": "object",
                 "properties": {
                     "customer_id": {"type": "integer", "description": "The customer ID"},
-                    "outcome": {"type": "string", "description": "Call outcome"},
+                    "outcome": {
+                        "type": "string",
+                        "description": "Call outcome",
+                        "enum": ["completed", "unreachable", "declined", "transferred"],
+                    },
                     "summary": {"type": "string", "description": "Brief summary"},
                 },
                 "required": ["customer_id", "outcome", "summary"],
