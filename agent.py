@@ -336,7 +336,7 @@ class VoltElectricAgent(AgentBase):
     def _per_call_config(self, query_params, body_params, headers, agent):
         """Customize greeting and flow based on caller phone number."""
         call_data = (body_params or {}).get("call", {})
-        caller_phone = call_data.get("from", "")
+        caller_phone = call_data.get("caller_id_number", "")
 
         customer = None
         if caller_phone:
