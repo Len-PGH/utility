@@ -441,7 +441,7 @@ class VoltElectricAgent(AgentBase):
                 },
                 "required": ["intent"],
             },
-            fillers={
+            function_fillers={
                 "en-US": [
                     "Let me get you to the right department.",
                     "Sure, I can help with that.",
@@ -499,7 +499,7 @@ class VoltElectricAgent(AgentBase):
                 },
                 "required": ["account_number"],
             },
-            fillers={
+            function_fillers={
                 "en-US": [
                     "Let me search for that account number.",
                     "Looking that up in our system now.",
@@ -576,7 +576,7 @@ class VoltElectricAgent(AgentBase):
                 },
                 "required": ["customer_id", "pin"],
             },
-            fillers={
+            function_fillers={
                 "en-US": [
                     "Let me verify that PIN against our records.",
                     "Checking your security PIN now.",
@@ -662,7 +662,7 @@ class VoltElectricAgent(AgentBase):
                 },
                 "required": ["customer_id"],
             },
-            fillers={
+            function_fillers={
                 "en-US": [
                     "Let me pull up your billing information.",
                     "Checking your account balance now.",
@@ -715,7 +715,7 @@ class VoltElectricAgent(AgentBase):
                 },
                 "required": ["customer_id", "amount"],
             },
-            fillers={
+            function_fillers={
                 "en-US": [
                     "Setting up the secure payment terminal.",
                     "I'm preparing the payment form for you now.",
@@ -786,7 +786,7 @@ class VoltElectricAgent(AgentBase):
                 },
                 "required": ["customer_id"],
             },
-            fillers={
+            function_fillers={
                 "en-US": [
                     "Filing your outage report with our dispatch team.",
                     "Let me log this outage for your area.",
@@ -828,7 +828,7 @@ class VoltElectricAgent(AgentBase):
                 },
                 "required": ["customer_id"],
             },
-            fillers={
+            function_fillers={
                 "en-US": [
                     "Let me check the outage map for your area.",
                     "Pulling up the current service status for your zone.",
@@ -878,7 +878,7 @@ class VoltElectricAgent(AgentBase):
                 },
                 "required": ["customer_id", "address", "city", "state", "zip_code", "requested_date"],
             },
-            fillers={
+            function_fillers={
                 "en-US": [
                     "Submitting your new service request now.",
                     "Let me get that service activation scheduled.",
@@ -930,7 +930,7 @@ class VoltElectricAgent(AgentBase):
                 },
                 "required": ["customer_id", "requested_date"],
             },
-            fillers={
+            function_fillers={
                 "en-US": [
                     "I'm scheduling your disconnection request.",
                     "Let me submit that service stop for you.",
@@ -975,7 +975,7 @@ class VoltElectricAgent(AgentBase):
                 },
                 "required": ["customer_id", "new_address", "new_city", "new_state", "new_zip", "requested_date"],
             },
-            fillers={
+            function_fillers={
                 "en-US": [
                     "I'm coordinating the service transfer to your new address.",
                     "Setting up the move order for you now.",
@@ -1024,7 +1024,7 @@ class VoltElectricAgent(AgentBase):
                 },
                 "required": ["customer_id"],
             },
-            fillers={
+            function_fillers={
                 "en-US": [
                     "Let me pull up your meter readings.",
                     "Checking your recent electricity consumption.",
@@ -1063,7 +1063,7 @@ class VoltElectricAgent(AgentBase):
                 },
                 "required": ["customer_id"],
             },
-            fillers={
+            function_fillers={
                 "en-US": [
                     "Let me check on your open service requests.",
                     "Looking up the status of your pending work orders.",
@@ -1118,7 +1118,7 @@ class VoltElectricAgent(AgentBase):
                 },
                 "required": ["customer_id", "intent", "outcome", "summary"],
             },
-            fillers={
+            function_fillers={
                 "en-US": [
                     "Let me save a record of our conversation.",
                     "I'm wrapping up the notes on your call.",
@@ -1152,7 +1152,7 @@ class VoltElectricAgent(AgentBase):
             name="restart",
             description="Return to intent identification. Use when customer wants to do something else.",
             parameters={"type": "object", "properties": {}},
-            fillers={
+            function_fillers={
                 "en-US": [
                     "Of course, let me bring that up.",
                     "Sure thing, happy to help with something else.",

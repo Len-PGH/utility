@@ -174,7 +174,7 @@ class VoltOutboundAgent(AgentBase):
                 },
                 "required": ["customer_id"],
             },
-            fillers={
+            function_fillers={
                 "en-US": [
                     "Let me get the latest update from our field crews.",
                     "I'm pulling up the current restoration timeline.",
@@ -202,7 +202,7 @@ class VoltOutboundAgent(AgentBase):
                 },
                 "required": ["customer_id"],
             },
-            fillers={
+            function_fillers={
                 "en-US": [
                     "Let me look up your current account balance.",
                     "I'm pulling up your billing details now.",
@@ -236,7 +236,7 @@ class VoltOutboundAgent(AgentBase):
                 },
                 "required": ["customer_id", "amount"],
             },
-            fillers={
+            function_fillers={
                 "en-US": [
                     "Setting up the secure payment line.",
                     "I'm preparing the payment terminal for your card.",
@@ -287,7 +287,7 @@ class VoltOutboundAgent(AgentBase):
                 },
                 "required": ["customer_id"],
             },
-            fillers={
+            function_fillers={
                 "en-US": [
                     "Understood, let me make a note of that.",
                     "No worries, I'll update your account.",
@@ -315,7 +315,7 @@ class VoltOutboundAgent(AgentBase):
                 },
                 "required": ["customer_id", "reason"],
             },
-            fillers={
+            function_fillers={
                 "en-US": [
                     "Let me log this contact attempt.",
                     "I'll mark this in the system.",
@@ -353,7 +353,7 @@ class VoltOutboundAgent(AgentBase):
                 },
                 "required": ["customer_id", "outcome", "summary"],
             },
-            fillers={
+            function_fillers={
                 "en-US": [
                     "Let me save the details of our call.",
                     "I'm recording the outcome in your account.",
