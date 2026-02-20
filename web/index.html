@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Volt Electric — Dashboard</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <nav class="sidebar">
+    <div class="sidebar-brand">
+      <h1><span class="bolt">&#9889;</span> <span>Volt Electric</span></h1>
+      <div class="subtitle">Utility Dashboard</div>
+    </div>
+    <div class="sidebar-nav">
+      <div class="nav-section">Main</div>
+      <a class="nav-item active" data-tab="overview">
+        <span class="icon">&#9632;</span>
+        <span>Overview</span>
+      </a>
+      <a class="nav-item" data-tab="customers">
+        <span class="icon">&#9775;</span>
+        <span>Customers</span>
+      </a>
+
+      <div class="nav-section">Operations</div>
+      <a class="nav-item" data-tab="outages">
+        <span class="icon">&#9888;</span>
+        <span>Outages</span>
+        <span class="badge outage-badge" style="display:none">0</span>
+      </a>
+      <a class="nav-item" data-tab="service-requests">
+        <span class="icon">&#9998;</span>
+        <span>Service Requests</span>
+      </a>
+
+      <div class="nav-section">Billing</div>
+      <a class="nav-item" data-tab="payments">
+        <span class="icon">&#9733;</span>
+        <span>Payments</span>
+      </a>
+    </div>
+    <div class="sidebar-footer">
+      <div>Inbound Line</div>
+      <div class="phone-number" id="phone-display">—</div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="main">
+    <header class="main-header">
+      <h2 id="page-title">Overview</h2>
+      <div class="header-actions">
+        <span class="last-updated">
+          <span class="refresh-dot"></span>
+          <span id="last-updated-text">Loading...</span>
+        </span>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <!-- Overview Tab -->
+      <div class="tab-content" id="tab-overview">
+        <div class="stats-grid" id="stats-grid"></div>
+        <div class="card">
+          <div class="card-header">
+            <h3>Active Outages</h3>
+          </div>
+          <div class="card-body" id="overview-outages"></div>
+        </div>
+      </div>
+
+      <!-- Customers Tab -->
+      <div class="tab-content" id="tab-customers" style="display:none">
+        <div class="card">
+          <div class="card-header">
+            <h3>Customers</h3>
+            <div class="search-bar">
+              <input type="text" class="search-input" id="customer-search" placeholder="Search name, account, phone...">
+              <select class="filter-select" id="customer-status-filter">
+                <option value="">All statuses</option>
+                <option value="active">Active</option>
+                <option value="disconnected">Disconnected</option>
+                <option value="pending_start">Pending Start</option>
+                <option value="pending_stop">Pending Stop</option>
+                <option value="pending_move">Pending Move</option>
+              </select>
+            </div>
+          </div>
+          <div class="card-body">
+            <table>
+              <thead>
+                <tr>
+                  <th>Account</th>
+                  <th>Name</th>
+                  <th>Phone</th>
+                  <th>Zone</th>
+                  <th>Service</th>
+                  <th>Account Status</th>
+                  <th>Plan</th>
+                </tr>
+              </thead>
+              <tbody id="customers-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Outages Tab -->
+      <div class="tab-content" id="tab-outages" style="display:none">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+          <h3 style="font-size:14px;font-weight:600">Active & Scheduled Outages</h3>
+          <button class="btn btn-primary btn-sm" id="create-outage-btn">+ Report Outage</button>
+        </div>
+        <div class="outage-grid" id="outage-grid"></div>
+        <div class="card" style="margin-top:16px">
+          <div class="card-header">
+            <h3>All Outages</h3>
+          </div>
+          <div class="card-body">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Zone</th>
+                  <th>Description</th>
+                  <th>Status</th>
+                  <th>Affected</th>
+                  <th>Reported</th>
+                  <th>Est. Restoration</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="outages-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Service Requests Tab -->
+      <div class="tab-content" id="tab-service-requests" style="display:none">
+        <div class="card">
+          <div class="card-header">
+            <h3>Service Requests</h3>
+            <select class="filter-select" id="sr-status-filter">
+              <option value="">All statuses</option>
+              <option value="pending">Pending</option>
+              <option value="scheduled">Scheduled</option>
+              <option value="completed">Completed</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+          <div class="card-body">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Customer</th>
+                  <th>Type</th>
+                  <th>Status</th>
+                  <th>Requested Date</th>
+                  <th>Current Address</th>
+                  <th>New Address</th>
+                  <th>Created</th>
+                </tr>
+              </thead>
+              <tbody id="sr-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Payments Tab -->
+      <div class="tab-content" id="tab-payments" style="display:none">
+        <div class="card">
+          <div class="card-header">
+            <h3>Recent Payments</h3>
+          </div>
+          <div class="card-body">
+            <table>
+              <thead>
+                <tr>
+                  <th>Confirmation</th>
+                  <th>Customer</th>
+                  <th>Amount</th>
+                  <th>Method</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody id="payments-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Customer Detail Modal -->
+  <div class="modal-overlay hidden" id="customer-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-title">Customer Detail</h3>
+        <button class="modal-close" id="modal-close">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
