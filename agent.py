@@ -88,6 +88,7 @@ class VoltElectricAgent(AgentBase):
             "Never read internal IDs like customer_id or bill_id to the caller.",
             "NEVER share other customers' information.",
             "NEVER skip PIN verification.",
+            "If global_data.pin_verified is true, the customer's identity has already been verified — do NOT ask for their PIN again.",
             "Always ask 'Is there anything else I can help you with?' before ending.",
             "If you cannot help with something, offer to transfer to a human representative.",
         ])
@@ -362,6 +363,7 @@ class VoltElectricAgent(AgentBase):
             agent.update_global_data({
                 "customer_profile": profile,
                 "is_new_caller": False,
+                "pin_verified": False,
             })
 
             first = customer["first_name"]
@@ -385,6 +387,7 @@ class VoltElectricAgent(AgentBase):
             agent.update_global_data({
                 "customer_profile": None,
                 "is_new_caller": True,
+                "pin_verified": False,
             })
 
             greeting_step.add_section("Task", "Welcome the new caller.")
@@ -552,6 +555,7 @@ class VoltElectricAgent(AgentBase):
                     "phone": c["phone"],
                 },
                 "is_new_caller": False,
+                "pin_verified": False,
             })
             return result
 
@@ -629,6 +633,7 @@ class VoltElectricAgent(AgentBase):
                     f"Thank you{', ' + name if name else ''}! Your identity has been verified. "
                     f"How can I help you today?"
                 )
+                result.update_global_data({"pin_verified": True})
                 result.swml_change_step("identify_intent")
                 return result
             else:
