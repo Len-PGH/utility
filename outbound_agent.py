@@ -173,6 +173,13 @@ class VoltOutboundAgent(AgentBase):
                 },
                 "required": ["customer_id"],
             },
+            fillers={
+                "en-US": [
+                    "Let me get the latest update from our field crews.",
+                    "I'm pulling up the current restoration timeline.",
+                    "Checking the latest status on this outage.",
+                ],
+            },
         )
         def deliver_outage_info(args, raw_data):
             gd = raw_data.get("global_data", {})
@@ -193,6 +200,13 @@ class VoltOutboundAgent(AgentBase):
                     "customer_id": {"type": "integer", "description": "The customer ID"},
                 },
                 "required": ["customer_id"],
+            },
+            fillers={
+                "en-US": [
+                    "Let me look up your current account balance.",
+                    "I'm pulling up your billing details now.",
+                    "One moment while I check what's outstanding.",
+                ],
             },
         )
         def offer_payment_outbound(args, raw_data):
@@ -220,6 +234,13 @@ class VoltOutboundAgent(AgentBase):
                     "amount": {"type": "number", "description": "Payment amount"},
                 },
                 "required": ["customer_id", "amount"],
+            },
+            fillers={
+                "en-US": [
+                    "Setting up the secure payment line.",
+                    "I'm preparing the payment terminal for your card.",
+                    "Getting the payment system ready for you.",
+                ],
             },
         )
         def process_payment_outbound(args, raw_data):
@@ -264,6 +285,12 @@ class VoltOutboundAgent(AgentBase):
                 },
                 "required": ["customer_id"],
             },
+            fillers={
+                "en-US": [
+                    "Understood, let me make a note of that.",
+                    "No worries, I'll update your account.",
+                ],
+            },
         )
         def decline_payment(args, raw_data):
             return SwaigFunctionResult(
@@ -285,6 +312,12 @@ class VoltOutboundAgent(AgentBase):
                     },
                 },
                 "required": ["customer_id", "reason"],
+            },
+            fillers={
+                "en-US": [
+                    "Let me log this contact attempt.",
+                    "I'll mark this in the system.",
+                ],
             },
         )
         def unable_to_reach(args, raw_data):
@@ -313,6 +346,12 @@ class VoltOutboundAgent(AgentBase):
                     "summary": {"type": "string", "description": "Brief summary"},
                 },
                 "required": ["customer_id", "outcome", "summary"],
+            },
+            fillers={
+                "en-US": [
+                    "Let me save the details of our call.",
+                    "I'm recording the outcome in your account.",
+                ],
             },
         )
         def log_outbound_call(args, raw_data):

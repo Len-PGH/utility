@@ -438,6 +438,13 @@ class VoltElectricAgent(AgentBase):
                 },
                 "required": ["intent"],
             },
+            fillers={
+                "en-US": [
+                    "Let me get you to the right department.",
+                    "Sure, I can help with that.",
+                    "Absolutely, let me pull that up.",
+                ],
+            },
         )
         def route_intent(args, raw_data):
             intent = args.get("intent", "unknown")
@@ -488,6 +495,13 @@ class VoltElectricAgent(AgentBase):
                     }
                 },
                 "required": ["account_number"],
+            },
+            fillers={
+                "en-US": [
+                    "Let me search for that account number.",
+                    "Looking that up in our system now.",
+                    "One moment while I pull up your account.",
+                ],
             },
         )
         def lookup_customer(args, raw_data):
@@ -557,6 +571,13 @@ class VoltElectricAgent(AgentBase):
                     },
                 },
                 "required": ["customer_id", "pin"],
+            },
+            fillers={
+                "en-US": [
+                    "Let me verify that PIN against our records.",
+                    "Checking your security PIN now.",
+                    "One moment while I validate your identity.",
+                ],
             },
         )
         def validate_pin(args, raw_data):
@@ -636,6 +657,13 @@ class VoltElectricAgent(AgentBase):
                 },
                 "required": ["customer_id"],
             },
+            fillers={
+                "en-US": [
+                    "Let me pull up your billing information.",
+                    "Checking your account balance now.",
+                    "One moment while I look at your recent bills.",
+                ],
+            },
         )
         def get_balance(args, raw_data):
             customer_id = _resolve_customer_id(args, raw_data)
@@ -681,6 +709,13 @@ class VoltElectricAgent(AgentBase):
                     "bill_id": {"type": "integer", "description": "The bill ID to apply payment to"},
                 },
                 "required": ["customer_id", "amount"],
+            },
+            fillers={
+                "en-US": [
+                    "Setting up the secure payment terminal.",
+                    "I'm preparing the payment form for you now.",
+                    "Let me get the payment system ready.",
+                ],
             },
         )
         def process_payment(args, raw_data):
@@ -745,6 +780,13 @@ class VoltElectricAgent(AgentBase):
                 },
                 "required": ["customer_id"],
             },
+            fillers={
+                "en-US": [
+                    "Filing your outage report with our dispatch team.",
+                    "Let me log this outage for your area.",
+                    "I'm checking if there are any known outages near you.",
+                ],
+            },
         )
         def report_outage_tool(args, raw_data):
             customer_id = _resolve_customer_id(args, raw_data)
@@ -779,6 +821,13 @@ class VoltElectricAgent(AgentBase):
                     "customer_id": {"type": "integer", "description": "The customer ID"},
                 },
                 "required": ["customer_id"],
+            },
+            fillers={
+                "en-US": [
+                    "Let me check the outage map for your area.",
+                    "Pulling up the current service status for your zone.",
+                    "Checking with our operations team on any active outages.",
+                ],
             },
         )
         def check_outage_status_tool(args, raw_data):
@@ -822,6 +871,13 @@ class VoltElectricAgent(AgentBase):
                     "requested_date": {"type": "string", "description": "Start date (YYYY-MM-DD)"},
                 },
                 "required": ["customer_id", "address", "city", "state", "zip_code", "requested_date"],
+            },
+            fillers={
+                "en-US": [
+                    "Submitting your new service request now.",
+                    "Let me get that service activation scheduled.",
+                    "I'm setting up the work order for your new address.",
+                ],
             },
         )
         def request_start_service_tool(args, raw_data):
@@ -868,6 +924,13 @@ class VoltElectricAgent(AgentBase):
                 },
                 "required": ["customer_id", "requested_date"],
             },
+            fillers={
+                "en-US": [
+                    "I'm scheduling your disconnection request.",
+                    "Let me submit that service stop for you.",
+                    "Processing the disconnection order now.",
+                ],
+            },
         )
         def request_stop_service_tool(args, raw_data):
             customer_id = _resolve_customer_id(args, raw_data)
@@ -905,6 +968,13 @@ class VoltElectricAgent(AgentBase):
                     "requested_date": {"type": "string", "description": "Move date (YYYY-MM-DD)"},
                 },
                 "required": ["customer_id", "new_address", "new_city", "new_state", "new_zip", "requested_date"],
+            },
+            fillers={
+                "en-US": [
+                    "I'm coordinating the service transfer to your new address.",
+                    "Setting up the move order for you now.",
+                    "Let me get that address change submitted.",
+                ],
             },
         )
         def request_move_service_tool(args, raw_data):
@@ -948,6 +1018,13 @@ class VoltElectricAgent(AgentBase):
                 },
                 "required": ["customer_id"],
             },
+            fillers={
+                "en-US": [
+                    "Let me pull up your meter readings.",
+                    "Checking your recent electricity consumption.",
+                    "I'm looking at your usage data for the past month.",
+                ],
+            },
         )
         def get_usage_history_tool(args, raw_data):
             customer_id = _resolve_customer_id(args, raw_data)
@@ -979,6 +1056,13 @@ class VoltElectricAgent(AgentBase):
                     "customer_id": {"type": "integer", "description": "The customer ID"},
                 },
                 "required": ["customer_id"],
+            },
+            fillers={
+                "en-US": [
+                    "Let me check on your open service requests.",
+                    "Looking up the status of your pending work orders.",
+                    "I'm pulling up your service request history.",
+                ],
             },
         )
         def get_service_request_status_tool(args, raw_data):
@@ -1017,6 +1101,12 @@ class VoltElectricAgent(AgentBase):
                 },
                 "required": ["customer_id", "intent", "outcome", "summary"],
             },
+            fillers={
+                "en-US": [
+                    "Let me save a record of our conversation.",
+                    "I'm wrapping up the notes on your call.",
+                ],
+            },
         )
         def log_call_tool(args, raw_data):
             customer_id = _resolve_customer_id(args, raw_data) or 0
@@ -1045,6 +1135,12 @@ class VoltElectricAgent(AgentBase):
             name="restart",
             description="Return to intent identification. Use when customer wants to do something else.",
             parameters={"type": "object", "properties": {}},
+            fillers={
+                "en-US": [
+                    "Of course, let me bring that up.",
+                    "Sure thing, happy to help with something else.",
+                ],
+            },
         )
         def restart_tool(args, raw_data):
             call_id = _get_call_id(raw_data)
