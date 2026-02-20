@@ -36,6 +36,7 @@ class VoltOutboundAgent(AgentBase):
         # AI model
         self.set_param("ai_model", config.AI_MODEL)
         self.set_prompt_llm_params(top_p=config.AI_TOP_P, temperature=config.AI_TEMPERATURE)
+        self.set_param("wait_for_user", True)
 
         # Personality
         self.prompt_add_section("Personality",
@@ -265,6 +266,7 @@ class VoltOutboundAgent(AgentBase):
                 currency="usd",
                 description=f"Volt Electric payment - ${float(amount):.2f}",
                 valid_card_types="visa mastercard amex discover",
+                voice="azure.en-US-AvaNeural",
                 security_code=True,
                 postal_code=True,
                 parameters=[

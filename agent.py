@@ -759,6 +759,7 @@ class VoltElectricAgent(AgentBase):
                 currency="usd",
                 description=f"Volt Electric bill payment - ${amount:.2f}",
                 valid_card_types="visa mastercard amex discover",
+                voice="azure.en-US-AvaNeural",
                 security_code=True,
                 postal_code=True,
                 min_postal_code_length=5,
