@@ -6,8 +6,8 @@ Handles outage notifications and payment reminder calls.
 
 import logging
 from dotenv import load_dotenv
-from signalwire_agents import AgentBase
-from signalwire_agents.core.function_result import SwaigFunctionResult
+from signalwire import AgentBase
+from signalwire.core.function_result import SwaigFunctionResult
 
 import config
 from utility_client import (
